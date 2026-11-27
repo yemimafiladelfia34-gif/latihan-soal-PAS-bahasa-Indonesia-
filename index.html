@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal PAS Ganjil - Bahasa Indonesia Kelas VIII</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f8fafc;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-md shadow-indigo-200">
+                    BI
+                </div>
+                <div>
+                    <h1 class="font-bold text-slate-900 text-sm sm:text-base leading-tight">Latihan PAS Ganjil Bahasa Indonesia</h1>
+                    <p class="text-xs text-slate-500" id="headerSchoolSubtitle">Kelas VIII &bull; SMPN 171 / 287 / 263</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <div id="quizTimerBadge" class="hidden items-center gap-2 bg-slate-100 border border-slate-200 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-700">
+                    <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span id="timerDisplay">00:00</span>
+                </div>
+                <button onclick="openTeacherModal()" id="teacherAccessBtn" class="flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-indigo-600 bg-slate-100 hover:bg-indigo-50 px-3 py-2 rounded-lg transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    <span>Akses Pengajar</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+        <!-- 1. START SCREEN -->
+        <section id="startScreen" class="max-w-md mx-auto animate-fade-in">
+            <div class="bg-white rounded-2xl shadow-xl shadow-slate-200/60 border border-slate-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-600 to-blue-600 p-6 text-white">
+                    <span class="inline-block px-2.5 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-semibold mb-2">
+                        Penilaian Akhir Semester (PAS) Ganjil
+                    </span>
+                    <h2 class="text-2xl font-extrabold tracking-tight">Bahasa Indonesia Kelas 8</h2>
+                    <p class="text-indigo-100 text-xs sm:text-sm mt-1">50 Soal Pilihan Ganda &bull; Pembahasan & Kunci Jawaban di Akhir</p>
+                </div>
+
+                <form id="startForm" onsubmit="handleStartQuiz(event)" class="p-6 space-y-5">
+                    <div>
+                        <label for="studentName" class="block text-sm font-bold text-slate-700 mb-1.5">Nama Lengkap</label>
+                        <input type="text" id="studentName" required placeholder="Masukkan nama lengkap..."
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition text-sm font-medium">
+                    </div>
+
+                    <div>
+                        <label for="studentSchool" class="block text-sm font-bold text-slate-700 mb-1.5">Asal Sekolah</label>
+                        <select id="studentSchool" required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none transition text-sm font-medium bg-white">
+                            <option value="" disabled selected>-- Pilih Asal Sekolah --</option>
+                            <option value="SMPN 171">SMPN 171</option>
+                            <option value="SMPN 287">SMPN 287</option>
+                            <option value="SMPN 263">SMPN 263</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-800 space-y-1">
+                        <p class="font-bold flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Petunjuk Pengerjaan:
+                        </p>
+                        <ul class="list-disc list-inside space-y-0.5 text-amber-700 pl-1">
+                            <li>Kerjakan seluruh 50 soal secara mandiri.</li>
+                            <li>Kunci jawaban dan pembahasan lengkap akan muncul setelah Anda menekan tombol <b>Selesai & Kumpulkan</b>.</li>
+                        </ul>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-3.5 px-6 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-bold rounded-xl shadow-lg shadow-indigo-200 transition flex items-center justify-center gap-2 text-sm sm:text-base">
+                        <span>Mulai Mengerjakan</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 2. QUIZ SCREEN -->
+        <section id="quizScreen" class="hidden animate-fade-in">
+            <!-- Student Banner -->
+            <div class="bg-white rounded-xl p-4 mb-6 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm" id="avatarInitials">
+                        SW
+                    </div>
+                    <div>
+                        <p class="font-bold text-slate-900 text-sm" id="displayStudentName">Nama Siswa</p>
+                        <p class="text-xs font-medium text-indigo-600" id="displayStudentSchool">SMPN 171</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-4 text-xs sm:text-sm">
+                    <div class="text-right">
+                        <p class="text-slate-500">Terjawab</p>
+                        <p class="font-bold text-slate-900"><span id="answeredCount">0</span> / 50 Soal</p>
+                    </div>
+                    <div class="w-24 sm:w-32 bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                        <div id="progressBar" class="bg-indigo-600 h-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Left Column: Question Card -->
+                <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-8">
+                    <div class="flex items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+                        <div class="flex items-center gap-2.5">
+                            <span class="px-3 py-1 bg-indigo-600 text-white font-bold text-xs sm:text-sm rounded-lg" id="questionNumberBadge">
+                                Soal No. 1
+                            </span>
+                            <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md" id="questionTopicBadge">
+                                Teks LHO
+                            </span>
+                        </div>
+                        <button type="button" onclick="toggleFlagQuestion()" id="flagBtn"
+                            class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
+                            <span id="flagBtnText">Ragu-ragu</span>
+                        </button>
+                    </div>
+
+                    <!-- Passage / Quote Box (Optional) -->
+                    <div id="questionPassageBox" class="hidden bg-slate-50 border-l-4 border-indigo-500 rounded-r-xl p-4 sm:p-5 mb-5 text-sm sm:text-base text-slate-700 leading-relaxed">
+                    </div>
+
+                    <!-- Question Text -->
+                    <p id="questionPrompt" class="font-semibold text-slate-900 text-base sm:text-lg leading-relaxed mb-6">
+                    </p>
+
+                    <!-- Options List -->
+                    <div id="optionsContainer" class="space-y-3">
+                    </div>
+
+                    <!-- Navigation Footer -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-6 mt-8 border-t border-slate-100">
+                        <button type="button" onclick="prevQuestion()" id="prevBtn"
+                            class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                            Sebelumnya
+                        </button>
+
+                        <button type="button" onclick="openFinishModal()" id="finishBtnMain"
+                            class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-100 flex items-center gap-1.5 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                            Selesai & Kumpulkan
+                        </button>
+
+                        <button type="button" onclick="nextQuestion()" id="nextBtn"
+                            class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 transition">
+                            Selanjutnya
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Question Grid Map -->
+                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sticky top-20">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-slate-900 text-sm">Navigasi Nomor Soal</h3>
+                        <span class="text-xs text-slate-500">50 Soal</span>
+                    </div>
+
+                    <div class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-80 overflow-y-auto custom-scrollbar pr-1" id="questionGrid">
+                    </div>
+
+                    <div class="mt-4 pt-4 border-t border-slate-100 grid grid-cols-3 gap-2 text-[11px] text-slate-600">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-indigo-600 inline-block"></span> Terjawab
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Ragu-ragu
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Kosong
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. RESULT & REVIEW SCREEN (KEYS & EXPLANATIONS SHOWN ONLY HERE) -->
+        <section id="resultScreen" class="hidden animate-fade-in space-y-6">
+            <!-- Score Summary Banner -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-8">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold mb-2">
+                                Ujian Selesai &bull; Nilai Tersimpan
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-extrabold" id="resultStudentName">Nama Siswa</h2>
+                            <p class="text-indigo-200 text-sm mt-1" id="resultStudentMeta">SMPN 171 &bull; Waktu Pengerjaan: 00:00</p>
+                            <p class="mt-3 text-sm font-medium text-slate-300" id="resultPredicateText">Predikat: Sangat Baik</p>
+                        </div>
+
+                        <div class="flex items-center gap-4 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 shrink-0">
+                            <div class="text-center">
+                                <p class="text-xs uppercase tracking-wider text-indigo-200 font-semibold">Nilai Akhir</p>
+                                <p class="text-4xl sm:text-5xl font-black text-white mt-0.5" id="finalScoreDisplay">0</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 Stat Cards -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 bg-slate-50/70">
+                    <div class="p-4 text-center">
+                        <p class="text-xs text-slate-500 font-medium">Jawaban Benar</p>
+                        <p class="text-xl font-extrabold text-emerald-600 mt-0.5" id="correctCountDisplay">0</p>
+                    </div>
+                    <div class="p-4 text-center">
+                        <p class="text-xs text-slate-500 font-medium">Jawaban Salah</p>
+                        <p class="text-xl font-extrabold text-rose-600 mt-0.5" id="wrongCountDisplay">0</p>
+                    </div>
+                    <div class="p-4 text-center">
+                        <p class="text-xs text-slate-500 font-medium">Tidak Dijawab</p>
+                        <p class="text-xl font-extrabold text-slate-600 mt-0.5" id="unansweredCountDisplay">0</p>
+                    </div>
+                    <div class="p-4 text-center">
+                        <p class="text-xs text-slate-500 font-medium">Durasi Kerja</p>
+                        <p class="text-xl font-extrabold text-indigo-600 mt-0.5" id="durationUsedDisplay">00:00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review & Explanation Header + Filter -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">Kunci Jawaban & Pembahasan Lengkap</h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Pelajari perbandingan jawabanmu dengan kunci jawaban dan pembahasan di bawah ini.</p>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="filterReview('all')" id="filterAllBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition">
+                            Semua (50)
+                        </button>
+                        <button onclick="filterReview('correct')" id="filterCorrectBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-emerald-50 hover:text-emerald-700 transition">
+                            Benar (<span id="filterCorrectCount">0</span>)
+                        </button>
+                        <button onclick="filterReview('wrong')" id="filterWrongBtn" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-rose-50 hover:text-rose-700 transition">
+                            Salah / Kosong (<span id="filterWrongCount">0</span>)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mini Jump Map for Review -->
+                <div class="py-4 border-b border-slate-100">
+                    <p class="text-xs font-semibold text-slate-500 mb-2.5">Peta Hasil Nomor Soal (Klik nomor untuk melompat):</p>
+                    <div id="reviewJumpGrid" class="flex flex-wrap gap-1.5"></div>
+                </div>
+
+                <!-- Review Cards Container -->
+                <div id="reviewListContainer" class="divide-y divide-slate-200">
+                </div>
+
+                <div class="pt-6 mt-6 border-t border-slate-100 flex justify-center">
+                    <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition">
+                        Ulangi Latihan / Siswa Berikutnya
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TEACHER DASHBOARD SCREEN -->
+        <section id="teacherScreen" class="hidden animate-fade-in space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div>
+                        <span class="inline-block px-2.5 py-0.5 rounded bg-indigo-100 text-indigo-700 text-xs font-bold mb-1">Panel Pengajar</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Rekap Nilai Siswa PAS Bahasa Indonesia</h2>
+                        <p class="text-xs sm:text-sm text-slate-500">Data nilai siswa dari SMPN 171, SMPN 287, dan SMPN 263 yang telah mengerjakan.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="exportResultsCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            Unduh CSV
+                        </button>
+                        <button onclick="clearAllTeacherRecords()" class="px-4 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs sm:text-sm transition">
+                            Hapus Semua Data
+                        </button>
+                        <button onclick="exitTeacherDashboard()" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-xs sm:text-sm transition">
+                            Kembali ke Awal
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter by School -->
+                <div class="py-4 flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <label for="teacherSchoolFilter" class="text-xs font-bold text-slate-600">Filter Sekolah:</label>
+                        <select id="teacherSchoolFilter" onchange="renderTeacherTable()" class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold bg-white">
+                            <option value="ALL">Semua Sekolah</option>
+                            <option value="SMPN 171">SMPN 171</option>
+                            <option value="SMPN 287">SMPN 287</option>
+                            <option value="SMPN 263">SMPN 263</option>
+                        </select>
+                    </div>
+                    <p class="text-xs text-slate-500 font-medium">Total Data Masuk: <span id="teacherTotalStudents" class="font-bold text-slate-900">0</span> siswa</p>
+                </div>
+
+                <!-- Table -->
+                <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold">
+                                <th class="py-3 px-4">No</th>
+                                <th class="py-3 px-4">Nama Lengkap</th>
+                                <th class="py-3 px-4">Asal Sekolah</th>
+                                <th class="py-3 px-4 text-center">Benar</th>
+                                <th class="py-3 px-4 text-center">Salah</th>
+                                <th class="py-3 px-4 text-center">Nilai</th>
+                                <th class="py-3 px-4">Waktu Selesai</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacherTableBody" class="divide-y divide-slate-100">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL 1: KONFIRMASI SELESAI -->
+    <div id="finishModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl animate-fade-in">
+            <div class="w-12 h-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            </div>
+            <h3 class="text-lg font-extrabold text-slate-900">Kumpulkan Jawaban Sekarang?</h3>
+            <p class="text-sm text-slate-600 mt-1.5" id="finishModalSummary">
+                Pastikan seluruh soal sudah diperiksa. Setelah dikumpulkan, nilai akan otomatis tersimpan dan kunci jawaban beserta pembahasan akan ditampilkan.
+            </p>
+            <div class="flex items-center justify-end gap-3 mt-6">
+                <button type="button" onclick="closeFinishModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50">
+                    Periksa Lagi
+                </button>
+                <button type="button" onclick="finishQuiz()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md">
+                    Ya, Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: AKSES PENGAJAR (TANPA HINT PASSWORD) -->
+    <div id="teacherAuthModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-fade-in">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                    </div>
+                    <h3 class="text-base font-extrabold text-slate-900">Akses Pengajar</h3>
+                </div>
+                <button onclick="closeTeacherModal()" class="text-slate-400 hover:text-slate-600">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+            <form onsubmit="verifyTeacherPassword(event)" class="space-y-4">
+                <div>
+                    <label for="teacherPasswordInput" class="block text-xs font-bold text-slate-700 mb-1.5">Kata Sandi Pengajar</label>
+                    <input type="password" id="teacherPasswordInput" required placeholder="Masukkan kata sandi..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 outline-none text-sm">
+                    <p id="teacherAuthError" class="hidden text-xs font-semibold text-rose-600 mt-1.5">Kata sandi salah. Silakan coba lagi.</p>
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeTeacherModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 font-semibold text-xs sm:text-sm">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm">
+                        Masuk
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Password Pengajar: guru123 (disimpan di logika verifikasi tanpa ditampilkan sebagai hint di UI)
+        const TEACHER_SECRET = "guru123";
+        const STORAGE_KEY = "pas_bindo_8_records_v1";
+
+        const rawQuestions = [
+            {
+                id: 1,
+                topic: "Teks Laporan Hasil Observasi",
+                passage: `"(1) Kunang-kunang adalah sejenis serangga yang dapat mengeluarkan cahaya yang jelas terlihat saat malam hari. (2) Cahaya ini dihasilkan oleh sinar dingin yang tidak mengandung ultraviolet maupun sinar inframerah. (3) Bagi manusia, keberadaan kunang-kunang di suatu wilayah dapat menjadi indikator alami bahwa lingkungan di sekitar daerah tersebut masih bersih dan belum tercemar polusi. (4) Selain itu, serangga ini juga membantu petani karena larvanya memangsa siput dan hama kecil di area persawahan."`,
+                question: "Kalimat yang merupakan bagian struktur deskripsi manfaat pada teks di atas ditunjukkan oleh nomor ....",
+                options: [
+                    "(1) dan (2)",
+                    "(1) dan (3)",
+                    "(2) dan (4)",
+                    "(3) dan (4)"
+                ],
+                answer: 3,
+                explanation: "Deskripsi manfaat menjelaskan kegunaan atau dampak positif objek bagi manusia dan lingkungan. Kalimat (3) menjelaskan manfaat kunang-kunang sebagai indikator alami kebersihan lingkungan, sedangkan kalimat (4) menjelaskan manfaatnya membantu petani membasmi hama."
+            },
+            {
+                id: 2,
+                topic: "Iklan, Slogan, dan Poster",
+                passage: `OSIS {SCHOOL} akan mengadakan kampanye menjaga kebersihan sungai di sekitar lingkungan sekolah. Kampanye tersebut menyasar kalangan remaja dan akan dipublikasikan melalui spanduk serta media sosial.`,
+                question: "Slogan yang paling tepat untuk kampanye tersebut adalah ....",
+                options: [
+                    "Sungai bersih membuat warga terhindar dari bahaya banjir saat musim hujan tiba.",
+                    "Jangan membuang sampah sembarangan ke sungai karena dapat mencemari ekosistem air!",
+                    "Sungai Bersih, Masa Depan Cerah: Generasi Muda Peduli Lingkungan!",
+                    "Gunakan sabun pembersih ramah lingkungan agar air sungai tetap jernih dan sehat."
+                ],
+                answer: 2,
+                explanation: "Slogan memiliki ciri kalimat singkat, padat, menarik, mudah diingat, dan persuasif. Pilihan C ('Sungai Bersih, Masa Depan Cerah: Generasi Muda Peduli Lingkungan!') paling ringkas, berirama, dan sesuai sasaran remaja."
+            },
+            {
+                id: 3,
+                topic: "Artikel Ilmiah Populer",
+                passage: `"(1) Tidur yang cukup merupakan kebutuhan dasar manusia untuk memulihkan energi tubuh. (2) Menurut Kementerian Kesehatan, remaja usia 13-15 tahun membutuhkan waktu tidur sekitar 8 hingga 10 jam setiap malam. (3) Kurang tidur dapat menurunkan konsentrasi belajar serta memicu gangguan suasana hati pada siang hari. (4) Oleh karena itu, pelajar seharusnya tidak bermain gawai menjelang jam tidur agar kualitas istirahatnya tetap terjaga."`,
+                question: "Kalimat opini dalam kutipan artikel tersebut terdapat pada nomor ....",
+                options: [
+                    "(1)",
+                    "(2)",
+                    "(3)",
+                    "(4)"
+                ],
+                answer: 3,
+                explanation: "Kalimat opini berisi saran, anjuran, atau pandangan penulis yang belum tentu berlaku mutlak bagi semua orang, ditandai kata 'seharusnya' pada kalimat (4)."
+            },
+            {
+                id: 4,
+                topic: "Iklan, Slogan, dan Poster",
+                passage: `"Dinas Kesehatan Kota - Tangan Bersih, Hidup Sehat! Biasakan mencuci tangan pakai sabun dengan air mengalir sebelum makan dan setelah beraktivitas di luar rumah. Cegah kuman masuk ke tubuh mulai dari langkah kecil."`,
+                question: "Tujuan utama iklan tersebut adalah ....",
+                options: [
+                    "menawarkan produk sabun cuci tangan yang ampuh membunuh kuman",
+                    "mengajak masyarakat menerapkan kebiasaan mencuci tangan demi menjaga kesehatan",
+                    "menginformasikan bahaya penyakit menular akibat jarang mencuci tangan",
+                    "memberitahukan jadwal penyuluhan kesehatan dari Dinas Kesehatan Kota"
+                ],
+                answer: 1,
+                explanation: "Iklan layanan masyarakat dari Dinas Kesehatan tersebut berisi ajakan persuasif ('Biasakan mencuci tangan...') agar masyarakat menjaga kesehatan melalui kebiasaan cuci tangan pakai sabun."
+            },
+            {
+                id: 5,
+                topic: "Kosakata Teks",
+                passage: `"Padang lamun memiliki peran yang sangat krusial bagi ekosistem pesisir karena menjadi tempat mencari makan bagi berbagai biota laut. Sayangnya, populasi padang lamun yang dahulu melimpah kini mulai menyusut akibat pencemaran limbah."`,
+                question: "Sinonim kata krusial dan antonim kata melimpah secara berturut-turut pada teks tersebut adalah ....",
+                options: [
+                    "penting - terbatas",
+                    "utama - banyak",
+                    "sepele - berkurang",
+                    "vital - beragam"
+                ],
+                answer: 0,
+                explanation: "Kata 'krusial' bersinonim dengan 'penting' atau 'sangat menentukan', sedangkan kata 'melimpah' (banyak sekali) berantonim dengan 'terbatas' atau 'sedikit'."
+            },
+            {
+                id: 6,
+                topic: "Teks Laporan Hasil Observasi",
+                passage: `"(1) Perpustakaan sekolah kami memiliki koleksi sebanyak 1.250 judul buku fiksi dan nonfiksi. (2) Setiap hari, rata-rata ada 45 peserta didik yang berkunjung saat jam istirahat. (3) Pada hari Senin kemarin, petugas perpustakaan menata ulang rak buku referensi agar lebih rapi. (4) Sebaiknya sekolah menambah jumlah pendingin ruangan supaya pengunjung merasa lebih betah membaca."`,
+                question: "Kalimat yang berupa data kuantitatif (angka) dan fakta peristiwa nyata secara berurutan ditunjukkan oleh nomor ....",
+                options: [
+                    "(1) dan (4)",
+                    "(2) dan (3)",
+                    "(3) dan (4)",
+                    "(4) dan (2)"
+                ],
+                answer: 1,
+                explanation: "Kalimat (2) memuat data kuantitatif berupa angka pasti ('rata-rata ada 45 peserta didik'), sedangkan kalimat (3) memuat fakta peristiwa nyata yang terjadi ('Pada hari Senin kemarin, petugas perpustakaan menata ulang rak buku...')."
+            },
+            {
+                id: 7,
+                topic: "Iklan, Slogan, dan Poster",
+                passage: `Sebuah poster kampanye hemat listrik di sekolah memuat gambar bola lampu yang sangat kecil di pojok bawah, tulisan penjelasan tentang sejarah penemuan listrik sepanjang dua paragraf, serta warna tulisan kuning muda di atas latar belakang putih.`,
+                question: "Perbaikan yang paling tepat agar poster tersebut menjadi efektif adalah ....",
+                options: [
+                    "menambah daftar peralatan elektronik di sekolah beserta daya watt-nya secara rinci",
+                    "memperbesar ukuran gambar lampu, mempersingkat kalimat ajakan, dan memakai warna kontras",
+                    "mengganti latar belakang putih dengan gambar pemandangan agar terlihat lebih alami",
+                    "memindahkan posisi tulisan sejarah listrik ke bagian atas agar dibaca terlebih dahulu"
+                ],
+                answer: 1,
+                explanation: "Poster yang efektif memerlukan ilustrasi utama yang jelas/proporsional, kalimat ajakan yang singkat dan komunikatif (bukan paragraf panjang), serta perpaduan warna yang kontras agar mudah terbaca dari kejauhan."
+            },
+            {
+                id: 8,
+                topic: "Artikel Ilmiah Populer",
+                passage: `Dimas ingin menulis artikel ilmiah populer bertema kebiasaan sarapan pagi di kalangan siswa kelas VIII. Ia sudah menentukan topik dan mengumpulkan catatan data hasil kuesioner dari teman-teman sekelasnya.`,
+                question: "Langkah selanjutnya yang harus dilakukan Dimas adalah ....",
+                options: [
+                    "menyunting ejaan dan tanda baca",
+                    "menyebarkan kuesioner tambahan",
+                    "menyusun kerangka tulisan artikel",
+                    "menerbitkan artikel di majalah dinding"
+                ],
+                answer: 2,
+                explanation: "Setelah menentukan topik dan mengumpulkan data/referensi, tahap penulisan artikel ilmiah populer berikutnya adalah menyusun kerangka tulisan agar alur pembahasan terstruktur sebelum dikembangkan menjadi paragraf utuh."
+            },
+            {
+                id: 9,
+                topic: "Paragraf Deskripsi",
+                passage: `"(1) Memasuki kawasan Kebun Raya Bogor, udara sejuk langsung menyapa kulit. (2) Rimbunnya pepohonan raksasa membentuk kanopi alami yang meneduhkan jalan setapak dari terik matahari. (3) Suara kicauan burung bersahutan dengan gemerisik dedaunan yang tertiup angin sepoi-sepoi. (4) Kebun Raya Bogor didirikan secara resmi pada tahun 1817 oleh Caspar Georg Karl Reinwardt. (5) Aroma tanah basah dan wangi bunga-bunga taman menambah ketenangan suasana pagi itu."`,
+                question: "Kalimat yang tidak mendukung paragraf deskripsi tersebut adalah nomor ....",
+                options: [
+                    "(2)",
+                    "(3)",
+                    "(4)",
+                    "(5)"
+                ],
+                answer: 2,
+                explanation: "Kalimat (1), (2), (3), dan (5) menggambarkan suasana alam Kebun Raya Bogor melalui pancaindra (peraba, penglihatan, pendengaran, penciuman). Kalimat (4) membahas sejarah pendirian sehingga sumbang/tidak padu dengan deskripsi suasana."
+            },
+            {
+                id: 10,
+                topic: "Iklan, Slogan, dan Poster",
+                passage: `Di tepi jalan tol terpasang sebuah spanduk besar bertuliskan: "Gunakan Sabuk Pengaman Anda! Keselamatan Keluarga Menanti di Rumah - Jasa Marga".`,
+                question: "Berdasarkan isinya dan tempat pemasangannya, iklan tersebut termasuk jenis ....",
+                options: [
+                    "iklan komersial melalui media cetak",
+                    "iklan pemberitahuan melalui media elektronik",
+                    "iklan layanan masyarakat melalui media luar ruang",
+                    "iklan penawaran jasa melalui media internet"
+                ],
+                answer: 2,
+                explanation: "Isi pesan berupa imbauan keselamatan berlalu lintas termasuk iklan layanan masyarakat, sedangkan spanduk di tepi jalan tol termasuk media luar ruang (outdoor media)."
+            },
+            {
+                id: 11,
+                topic: "Artikel Ilmiah Populer",
+                passage: `"(1) Madu alami mengandung senyawa antioksidan yang bermanfaat melindungi sel tubuh dari kerusakan. (2) Dalam satu sendok makan madu (sekitar 21 gram) terkandung kurang lebih 64 kalori dan 17 gram gula alami. (3) Menurut penulis, madu hutan merupakan obat paling istimewa yang wajib dikonsumsi setiap pagi. (4) Sebaiknya masyarakat mulai mengganti gula pasir dengan madu murni dalam minuman sehari-hari."`,
+                question: "Pasangan kalimat fakta dalam kutipan teks tersebut adalah ....",
+                options: [
+                    "(1) dan (2)",
+                    "(1) dan (3)",
+                    "(2) dan (4)",
+                    "(3) dan (4)"
+                ],
+                answer: 0,
+                explanation: "Kalimat (1) dan (2) menyajikan informasi ilmiah yang teruji dan terukur mengenai kandungan gizi madu, sedangkan kalimat (3) dan (4) merupakan pendapat dan saran penulis."
+            },
+            {
+                id: 12,
+                topic: "Artikel Ilmiah Populer",
+                passage: `"Pada tumbuhan, akar berperan menyerap air dan unsur hara dari dalam tanah, sedangkan daun mengolahnya menjadi makanan melalui fotosintesis. Kerja sama keduanya ibarat dapur dan pemasok bahan makanan di sebuah rumah tangga; tanpa bahan baku yang dikirim, dapur tidak dapat mengolah hidangan."`,
+                question: "Dua hal berbeda yang dibandingkan dalam analogi tersebut beserta kesamaan fungsinya adalah ....",
+                options: [
+                    "tumbuhan dan rumah tangga; sama-sama membutuhkan tempat tinggal yang bersih",
+                    "akar-daun dan pemasok-dapur; sama-sama bekerja sama menyediakan kebutuhan nutrisi",
+                    "air-unsur hara dan hidangan; sama-sama berasal dari lingkungan alam sekitar",
+                    "fotosintesis dan memasak; sama-sama membutuhkan cahaya matahari secara langsung"
+                ],
+                answer: 1,
+                explanation: "Analogi membandingkan dua hal berbeda yang memiliki kesamaan fungsi/prinsip kerja, yaitu sistem kerja akar-daun pada tumbuhan diibaratkan seperti pemasok bahan-dapur dalam rumah tangga untuk mengolah nutrisi/makanan."
+            },
+            {
+                id: 13,
+                topic: "Teks Laporan Hasil Observasi",
+                passage: `Perhatikan langkah-langkah acak penyusunan laporan hasil observasi kolam ikan koi berikut!
+"(1) Mengolah dan mengelompokkan data hasil pengamatan. (2) Mengamati kondisi kolam dan mencatat ukuran serta warna ikan koi. (3) Menentukan objek dan tujuan observasi kolam ikan koi. (4) Menyusun teks laporan sesuai struktur yang benar. (5) Menyusun daftar pertanyaan atau aspek yang akan diamati."`,
+                question: "Urutan langkah membuat laporan hasil observasi yang tepat adalah ....",
+                options: [
+                    "(3)-(5)-(2)-(1)-(4)",
+                    "(3)-(2)-(5)-(1)-(4)",
+                    "(5)-(3)-(2)-(4)-(1)",
+                    "(5)-(2)-(3)-(1)-(4)"
+                ],
+                answer: 0,
+                explanation: "Urutan sistematis menulis Teks LHO: (3) menentukan objek & tujuan -> (5) menyusun instrumen/aspek pengamatan -> (2) melaksanakan pengamatan -> (1) mengolah data -> (4) menyusun laporan utuh."
+            },
+            {
+                id: 14,
+                topic: "Iklan, Slogan, dan Poster",
+                passage: `"(1) Awali Pagimu dengan Energi Penuh! (2) Roti Gandum Sari Sehat dibuat dari 100% biji gandum utuh pilihan, kaya serat, dan rendah gula. (3) Sehat Setiap Gigitan, Kuat Sepanjang Hari. (4) Pemesanan: 0812-3456-7890 / Jl. Merpati No. 10."`,
+                question: "Nomor yang menunjukkan bagian judul (headline), isi (body copy), dan slogan secara berturut-turut adalah ....",
+                options: [
+                    "(1), (2), dan (3)",
+                    "(1), (3), dan (4)",
+                    "(2), (3), dan (4)",
+                    "(1), (2), dan (4)"
+                ],
+                answer: 0,
+                explanation: "(1) merupakan judul pembuka (headline) yang menarik perhatian, (2) merupakan penjelasan keunggulan produk (body copy), dan (3) merupakan slogan khas produk."
+            },
+            {
+                id: 15,
+                topic: "Artikel Ilmiah Populer",
+                passage: `Rani ingin menulis artikel ilmiah populer mengenai volume sampah plastik kemasan minuman di lingkungan sekolahnya selama satu minggu.`,
+                question: "Cara pengumpulan data yang paling akurat dan dapat dipertanggungjawabkan untuk artikel Rani adalah ....",
+                options: [
+                    "menebak jumlah botol plastik berdasarkan ingatan saat jam istirahat",
+                    "melakukan pengamatan langsung dan mencatat jumlah sampah plastik tiap hari",
+                    "mengambil kesimpulan dari komentar siswa di akun media sosial sekolah",
+                    "menyalin data sampah dari artikel sekolah lain tanpa mencantumkan sumber"
+                ],
+                answer: 1,
+                explanation: "Data artikel ilmiah populer harus faktual dan objektif. Observasi langsung serta pencatatan harian menghasilkan data primer yang paling akurat."
+            },
+            {
+                id: 16,
+                topic: "Gagasan Utama Paragraf",
+                passage: `"Komodo merupakan hewan berdarah dingin yang suhu tubuhnya sangat bergantung pada lingkungan sekitar. Pada pagi hari, komodo sering berjemur di bawah sinar matahari untuk menghangatkan tubuhnya agar dapat beraktivitas. Sebaliknya, ketika suhu udara terasa sangat terik pada siang hari, komodo akan berteduh di dalam lubang tanah atau di bawah rimbunan semak untuk menurunkan suhu tubuhnya."`,
+                question: "Gagasan utama paragraf tersebut adalah ....",
+                options: [
+                    "kebiasaan komodo berjemur pada pagi hari",
+                    "komodo berlindung di dalam lubang saat siang hari",
+                    "cara komodo mengatur suhu tubuhnya sesuai kondisi lingkungan",
+                    "komodo termasuk jenis hewan berdarah dingin yang langka"
+                ],
+                answer: 2,
+                explanation: "Kalimat pertama menjadi kalimat utama (paragraf deduktif) yang menjelaskan ketergantungan/cara komodo mengatur suhu tubuhnya terhadap lingkungan, lalu dirinci pada kalimat berikutnya."
+            },
+            {
+                id: 17,
+                topic: "Iklan, Slogan, dan Poster",
+                passage: `"LARILAH SECEPAT KILAT DENGAN SEPATU AERO-RUN! Sol super ringan, empuk di setiap pijakan, dan antiselip di segala medan. Dapatkan diskon 50% khusus pembelian minggu ini! Segera kunjungi gerai terdekat sebelum kehabisan!"`,
+                question: "Ciri bahasa iklan yang tampak jelas pada teks tersebut adalah ....",
+                options: [
+                    "menggunakan bahasa baku dan data penelitian ilmiah",
+                    "bersifat persuasif dengan ungkapan hiperbola dan kalimat ajakan",
+                    "memaparkan alur peristiwa secara kronologis dari awal hingga akhir",
+                    "menjelaskan definisi dan klasifikasi produk secara objektif"
+                ],
+                answer: 1,
+                explanation: "Ungkapan 'Larilah secepat kilat' merupakan majas hiperbola untuk menarik minat, disertai kalimat ajakan persuasif ('Dapatkan...', 'Segera kunjungi...')."
+            },
+            {
+                id: 18,
+                topic: "Data Kuantitatif Teks",
+                passage: `Hasil pengamatan jenis sampah di kantin sekolah mencatat total 200 buah sampah dengan rincian: 70 botol plastik, 50 bungkus makanan ringan, 40 gelas kertas, dan 40 sedotan plastik.`,
+                question: "Persentase gabungan antara sampah botol plastik dan gelas kertas dari keseluruhan sampah di kantin adalah ....",
+                options: [
+                    "45%",
+                    "50%",
+                    "55%",
+                    "60%"
+                ],
+                answer: 2,
+                explanation: "Jumlah botol plastik (70) + gelas kertas (40) = 110 buah. Persentasenya: (110 / 200) × 100% = 55%."
+            },
+            {
+                id: 19,
+                topic: "Pola Pengembangan Paragraf",
+                passage: `"Banyak warga masih membuang sampah rumah tangga ke saluran air di sekitar permukiman. Sampah plastik dan sisa makanan tersebut menumpuk dan menyumbat aliran got. Akibatnya, ketika hujan deras turun selama lebih dari satu jam, air meluap ke jalanan dan menyebabkan banjir di beberapa RT."`,
+                question: "Pola pengembangan yang digunakan dalam paragraf tersebut adalah ....",
+                options: [
+                    "deskripsi spasial (ruang)",
+                    "narasi kronologis (waktu)",
+                    "eksposisi sebab-akibat",
+                    "persuasi ajakan"
+                ],
+                answer: 2,
+                explanation: "Paragraf diawali dengan sebab (membuang sampah ke saluran air hingga got tersumbat) dan diakhiri dengan akibat ('Akibatnya... menyebabkan banjir')."
+            },
+            {
+                id: 20,
+                topic: "Ejaan dan Tanda Baca",
+                passage: `"Di sepanjang Pantai Padang, wisatawan dapat mencicipi kuliner khas seperti karupuak kuah serta aneka seafood; mereka juga dapat menyewa bendi untuk berkeliling."`,
+                question: "Alasan penggunaan tanda baca dan huruf miring yang tepat pada kalimat di atas adalah ....",
+                options: [
+                    "tanda titik koma (;) digunakan sebagai pengganti kata penghubung setara, sedangkan kata karupuak kuah dan seafood dimiringkan karena berasal dari bahasa daerah dan bahasa asing",
+                    "tanda titik koma (;) digunakan untuk mengakhiri perincian benda, sedangkan kata karupuak kuah dimiringkan karena merupakan nama makanan terkenal",
+                    "tanda koma (,) setelah kata Padang salah tempat, sedangkan kata seafood dimiringkan karena merupakan istilah ilmiah bidang perikanan",
+                    "tanda titik koma (;) dipakai sebelum kata penghubung pertentangan, sedangkan semua nama tempat dan makanan wajib ditulis miring"
+                ],
+                answer: 0,
+                explanation: "Sesuai EYD V, tanda titik koma (;) dapat dipakai sebagai pengganti kata penghubung untuk memisahkan kalimat setara dalam kalimat majemuk, dan huruf miring dipakai untuk kata/ungkapan bahasa daerah (karupuak kuah) serta bahasa asing (seafood)."
+            },
+            {
+                id: 21,
+                topic: "Teks Laporan Hasil Observasi",
+                passage: `"Bank sampah di {SCHOOL} dikelola oleh pengurus OSIS bekerja sama dengan petugas kebersihan sekolah. Setiap hari Jumat, siswa menyetorkan sampah botol plastik, kardus, dan kertas bekas yang sudah dipilah dari rumah maupun kelas. Sampah-sampah tersebut kemudian ditimbang, dicatat dalam buku tabungan sampah, lalu dijual ke pengepul mitra sekolah. Hasil penjualan sampah digunakan untuk membeli bibit tanaman dan perlengkapan kebersihan kelas."`,
+                question: "Topik utama laporan observasi tersebut adalah ....",
+                options: [
+                    "jenis-jenis sampah plastik di lingkungan sekolah",
+                    "cara menimbang sampah di pengepul mitra sekolah",
+                    "kegiatan pengelolaan bank sampah di sekolah",
+                    "kerja sama antara pengurus OSIS dan petugas kebersihan"
+                ],
+                answer: 2,
+                explanation: "Seluruh kalimat dalam paragraf membahas alur kegiatan pengelolaan bank sampah di sekolah, mulai dari pengelola, jadwal setor, penimbangan, penjualan, hingga pemanfaatan hasilnya."
+            },
+            {
+                id: 22,
+                topic: "Artikel Ilmiah Populer",
+                passage: `"Mengapa Menguap Bisa Menular? Pernahkah kamu ikut menguap tepat setelah melihat teman di sebelahmu menguap? Dalam dunia sains, fenomena ini disebut contagious yawning atau menguap menular. Menurut penelitian para ahli saraf, hal ini berkaitan dengan kerja sel saraf cermin (mirror neuron) di otak manusia yang memicu rasa empati secara otomatis saat melihat ekspresi orang lain. Meskipun demikian, para ilmuwan masih terus meneliti mengapa respons ini tidak selalu terjadi pada semua orang."`,
+                question: "Ciri artikel ilmiah populer yang tampak pada teks tersebut adalah ....",
+                options: [
+                    "menceritakan pengalaman pribadi penulis saat mengantuk di kelas",
+                    "menggunakan bahasa yang komunikatif dan menjelaskan istilah teknis secara sederhana",
+                    "memaparkan langkah-langkah kronologis cara mencegah rasa kantuk",
+                    "bersifat persuasif untuk membujuk pembaca agar sering beristirahat"
+                ],
+                answer: 1,
+                explanation: "Artikel ilmiah populer menyapa pembaca secara komunikatif ('Pernahkah kamu...') serta menjembatani istilah ilmiah ('contagious yawning', 'mirror neuron') agar mudah dipahami pembaca umum."
+            },
+            {
+                id: 23,
+                topic: "Iklan, Slogan, dan Poster",
+                passage: `Kelompok 4 mendapat tugas membuat iklan layanan masyarakat bertema antiperundungan (anti-bullying) di sekolah. Mereka sudah menentukan tujuan iklan dan menetapkan seluruh siswa SMP sebagai sasarannya.`,
+                question: "Langkah berikutnya yang tepat dilakukan oleh Kelompok 4 adalah ....",
+                options: [
+                    "menyebarkan poster iklan ke seluruh mading kelas dan media sosial",
+                    "mengevaluasi respons siswa terhadap poster yang sudah dipasang",
+                    "merumuskan pesan inti serta membuat slogan yang singkat dan menarik",
+                    "mencetak iklan dalam ukuran besar dan menempelkannya di gerbang sekolah"
+                ],
+                answer: 2,
+                explanation: "Setelah menetapkan tujuan dan khalayak sasaran, tahap penyusunan iklan selanjutnya adalah merumuskan isi pesan utama dan merancang slogan/visual yang menarik."
+            },
+            {
+                id: 24,
+                topic: "Data Kuantitatif Teks",
+                passage: `Hasil pengamatan jenis sampah di kantin sekolah selama satu hari mencatat: Botol plastik = 90 buah, Bungkus makanan ringan = 60 buah, Gelas kertas = 30 buah, dan Sedotan plastik = 20 buah.`,
+                question: "Persentase gabungan antara sampah botol plastik dan gelas kertas dari total keseluruhan sampah di kantin adalah ....",
+                options: [
+                    "45%",
+                    "50%",
+                    "60%",
+                    "75%"
+                ],
+                answer: 2,
+                explanation: "Total sampah = 90 + 60 + 30 + 20 = 200 buah. Gabungan botol plastik (90) + gelas kertas (30) = 120 buah. Persentase = (120 / 200) × 100% = 60%."
+            },
+            {
+                id: 25,
+                topic: "Iklan, Slogan, dan Poster",
+                passage: `Sebuah toko madu lokal ingin membuat slogan untuk menarik minat ibu rumah tangga. Slogan tersebut harus mencerminkan citra alami, terdiri atas maksimal enam kata, dan tidak menggunakan klaim yang berlebihan.`,
+                question: "Slogan yang paling memenuhi semua syarat tersebut adalah ....",
+                options: [
+                    "Madu Murni Asli Hutan, Nomor Satu di Indonesia!",
+                    "Manis Alami dari Alam untuk Keluarga.",
+                    "Belilah madu murni kami sekarang juga karena harganya paling murah dan sangat berkhasiat!",
+                    "Madu Sehat, Tubuh Kuat, Penyakit Minggat Selamanya!"
+                ],
+                answer: 1,
+                explanation: "Pilihan B ('Manis Alami dari Alam untuk Keluarga.') terdiri atas 6 kata, menonjolkan citra alami, menyasar keluarga/ibu rumah tangga, dan tidak melebih-lebihkan ('Nomor Satu', 'Penyakit Minggat Selamanya')."
+            },
+            {
+                id: 26,
+                topic: "Artikel Ilmiah Populer",
+                passage: `"(1) Hutan mangrove merupakan ekosistem pesisir yang tumbuh subur di daerah pasang surut air laut. (2) Akar pohon mangrove yang rapat dan kokoh mampu meredam gelombang laut serta mencegah abrasi pantai. (3) Berdasarkan data Kementerian Lingkungan Hidup dan Kehutanan, Indonesia memiliki sekitar 3,36 juta hektare ekosistem mangrove. (4) Pemerintah daerah semestinya memberikan sanksi paling berat bagi siapa pun yang merusak kawasan hutan mangrove."`,
+                question: "Kalimat yang merupakan opini dalam kutipan artikel tersebut ditunjukkan oleh nomor ....",
+                options: [
+                    "(1)",
+                    "(2)",
+                    "(3)",
+                    "(4)"
+                ],
+                answer: 3,
+                explanation: "Kalimat (4) memuat usulan/pandangan subjektif penulis yang ditandai oleh kata 'semestinya'."
+            },
+            {
+                id: 27,
+                topic: "Iklan, Slogan, dan Poster",
+                passage: `"Pada bagian tengah poster terdapat gambar sepasang tangan yang menepis jarum suntik dan pil-pil terlarang yang berubah menjadi rantai borgol. Di bagian atas tertulis kalimat besar berwarna merah: 'Narkoba Menghancurkan Mimpi, Merenggut Kebebasan!'. Di pojok bawah tercantum logo Badan Narkotika Nasional (BNN) beserta nomor layanan rehabilitasi."`,
+                question: "Pesan keseluruhan yang ingin disampaikan poster tersebut adalah ....",
+                options: [
+                    "mengajak masyarakat menjauhi narkoba karena dapat merusak masa depan dan berujung pidana",
+                    "menginformasikan jenis-jenis obat terlarang yang paling sering disalahgunakan",
+                    "melarang penggunaan jarum suntik di lingkungan rumah sakit dan klinik kesehatan",
+                    "memberitahukan alamat kantor pusat Badan Narkotika Nasional di setiap kota"
+                ],
+                answer: 0,
+                explanation: "Visual tangan menepis narkoba yang berubah menjadi borgol serta kalimat 'Menghancurkan Mimpi, Merenggut Kebebasan' menyiratkan ajakan menjauhi narkoba agar masa depan tidak hancur dan tidak terjerat hukum."
+            },
+            {
+                id: 28,
+                topic: "Teks Laporan Hasil Observasi",
+                passage: `"Pernyataan Umum: Burung hantu (Strigiformes) merupakan kelompok burung pemangsa yang umumnya aktif mencari makan pada malam hari atau bersifat nokturnal. Deskripsi Bagian: Burung ini memiliki wajah berbentuk cakram dengan sepasang mata besar yang menghadap ke depan. Bulunya yang lembut memungkinkan burung hantu terbang tanpa menimbulkan suara kepakan sayap. Deskripsi Manfaat: [...]"`,
+                question: "Paragraf yang paling tepat untuk melengkapi bagian rumpang tersebut adalah ....",
+                options: [
+                    "Di Indonesia, terdapat puluhan spesies burung hantu yang tersebar di hutan Sumatra, Jawa, dan Kalimantan.",
+                    "Bagi petani, burung hantu sangat bermanfaat sebagai pembasmi hama tikus alami di lahan pertanian maupun perkebunan kelapa sawit.",
+                    "Burung hantu memiliki leher yang sangat lentur sehingga kepalanya dapat diputar hingga 270 derajat ke arah belakang.",
+                    "Paruh burung hantu berbentuk bengkok dan tajam yang berfungsi untuk mencabik daging mangsanya."
+                ],
+                answer: 1,
+                explanation: "Bagian Deskripsi Manfaat harus berisi kegunaan objek bagi manusia/lingkungan. Pilihan B menjelaskan peran burung hantu sebagai pembasmi hama tikus bagi petani."
+            },
+            {
+                id: 29,
+                topic: "Artikel Ilmiah Populer",
+                passage: `"Dalam tubuh manusia, otak berperan sebagai pusat komando yang mengatur seluruh aktivitas organ, sementara jaringan saraf bekerja layaknya kabel listrik yang menghantarkan sinyal perintah dengan sangat cepat ke setiap bagian tubuh."`,
+                question: "Berdasarkan teks di atas, analogi yang tepat adalah ....",
+                options: [
+                    "otak diibaratkan sebagai kabel listrik karena sama-sama menghasilkan energi panas",
+                    "jaringan saraf diibaratkan sebagai pusat komando karena mengatur gerak tubuh",
+                    "jaringan saraf diibaratkan sebagai kabel listrik karena sama-sama berfungsi menghantarkan sinyal atau aliran",
+                    "tubuh manusia diibaratkan sebagai jaringan listrik yang membutuhkan daya tinggi"
+                ],
+                answer: 2,
+                explanation: "Pada teks disebutkan secara eksplisit: 'jaringan saraf bekerja layaknya kabel listrik yang menghantarkan sinyal perintah dengan sangat cepat'."
+            },
+            {
+                id: 30,
+                topic: "Iklan, Slogan, dan Poster",
+                passage: `"Belajar Jadi Seru Bersama Aplikasi PintarKu! Bingung menghadapi ulangan harian? PintarKu hadir dengan ribuan video pembelajaran interaktif, latihan soal HOTS, dan rangkuman materi lengkap untuk pelajar SMP. Unduh sekarang di ponselmu dan raih nilai terbaik di kelas!"`,
+                question: "Tujuan utama iklan tersebut adalah ....",
+                options: [
+                    "mengajak pelajar SMP mengunduh dan menggunakan aplikasi PintarKu untuk membantu belajar",
+                    "menginformasikan jadwal pelaksanaan ulangan harian bagi siswa tingkat SMP",
+                    "menjelaskan cara membuat video pembelajaran interaktif bagi para guru",
+                    "membandingkan kualitas aplikasi PintarKu dengan bimbingan belajar konvensional"
+                ],
+                answer: 0,
+                explanation: "Iklan komersial jasa/aplikasi tersebut bertujuan membujuk target audiens (pelajar SMP) untuk mengunduh dan memakai aplikasi PintarKu."
+            },
+            {
+                id: 31,
+                topic: "Teks Deskripsi",
+                passage: `"(1) Roti cokelat yang baru saja keluar dari panggangan itu tampak mengembang sempurna dengan permukaan berwarna cokelat keemasan. (2) Aroma harum mentega dan vanila langsung menyeruak memenuhi seluruh ruangan dapur. (3) Ketika disentuh, kulit luarnya terasa hangat dan sedikit renyah di ujung jari. (4) Saat digigit, lelehan cokelat di bagian dalamnya terasa manis legit berpadu dengan lembutnya adonan."`,
+                question: "Indra yang dominan digunakan pada kalimat (1), (2), (3), dan (4) secara berturut-turut adalah ....",
+                options: [
+                    "penglihatan, penciuman, peraba, pengecap",
+                    "penciuman, penglihatan, pengecap, peraba",
+                    "penglihatan, peraba, penciuman, pengecap",
+                    "peraba, penciuman, penglihatan, pengecap"
+                ],
+                answer: 0,
+                explanation: "(1) 'tampak... berwarna cokelat keemasan' = penglihatan; (2) 'Aroma harum' = penciuman; (3) 'disentuh... terasa hangat' = peraba; (4) 'digigit... terasa manis legit' = pengecap."
+            },
+            {
+                id: 32,
+                topic: "Artikel Ilmiah Populer",
+                passage: `"(1) Wilayah Indonesia terletak di jalur Cincin Api Pasifik (Ring of Fire) yang memiliki banyak gunung berapi aktif. (2) Kondisi geografis tersebut menyebabkan wilayah Indonesia sering mengalami aktivitas gempa bumi tektonik maupun vulkanik. (3) Menurut penulis, masyarakat yang tinggal di daerah rawan gempa sebaiknya tidak membangun rumah bertingkat tanpa konstruksi tahan gempa. (4) Pemerintah daerah juga semestinya rutin mengadakan simulasi evakuasi bencana di sekolah-sekolah."`,
+                question: "Pasangan kalimat yang berisi fakta pada teks tersebut adalah ....",
+                options: [
+                    "(1) dan (2)",
+                    "(1) dan (3)",
+                    "(2) dan (4)",
+                    "(3) dan (4)"
+                ],
+                answer: 0,
+                explanation: "Kalimat (1) dan (2) memaparkan fakta geografis Indonesia yang dapat dibuktikan secara ilmiah, sedangkan (3) dan (4) merupakan opini penulis ('Menurut penulis... sebaiknya', 'semestinya')."
+            },
+            {
+                id: 33,
+                topic: "Kosakata Teks",
+                passage: `"Perubahan suhu permukaan bumi yang semakin fluktuatif dalam beberapa dekade terakhir memberikan dampak yang signifikan terhadap pola cuaca global dan musim tanam petani."`,
+                question: "Antonim kata fluktuatif dan sinonim kata signifikan secara berturut-turut dalam konteks kalimat tersebut adalah ....",
+                options: [
+                    "stabil - penting",
+                    "berubah - kecil",
+                    "labil - bermakna",
+                    "tetap - sepele"
+                ],
+                answer: 0,
+                explanation: "Kata 'fluktuatif' (berubah-ubah/naik-turun) berantonim dengan 'stabil', sedangkan kata 'signifikan' bersinonim dengan 'penting' atau 'berarti'."
+            },
+            {
+                id: 34,
+                topic: "Teks Laporan Hasil Observasi",
+                passage: `"(1) Pengamatan terhadap tanaman bunga telang di kebun sekolah dilakukan pada hari Rabu pukul 08.00 WIB. (2) Bunga telang (Clitoria ternatea) adalah tumbuhan merambat yang dikenal memiliki mahkota bunga berwarna biru keunguan yang khas. (3) Tanaman ini tumbuh merambat pada pagar kawat di sisi timur kebun sekolah dengan panjang batang mencapai dua meter. (4) Kelopak bunganya sering dimanfaatkan warga sekolah sebagai bahan pewarna alami minuman herbal."`,
+                question: "Kalimat definisi yang menjadi bagian pernyataan umum pada laporan tersebut ditunjukkan oleh nomor ....",
+                options: [
+                    "(1)",
+                    "(2)",
+                    "(3)",
+                    "(4)"
+                ],
+                answer: 1,
+                explanation: "Kalimat definisi ditandai dengan kopula 'adalah' yang menjelaskan pengertian umum objek, terdapat pada kalimat (2): 'Bunga telang (Clitoria ternatea) adalah tumbuhan merambat...'."
+            },
+            {
+                id: 35,
+                topic: "Iklan, Slogan, dan Poster",
+                passage: `"DIJUAL CPT Sepeda Motor Matic Th 2022, warna hitam, surat lengkap (STNK/BPKB), pajak hidup, kondisi mulus terawat. Hrg 13,5 jt nego tipis. Hub: 0813-9988-7766 (Budi)."`,
+                question: "Berdasarkan bentuk dan isinya, iklan tersebut termasuk jenis ....",
+                options: [
+                    "iklan layanan masyarakat",
+                    "iklan keluarga",
+                    "iklan baris",
+                    "iklan pemberitahuan"
+                ],
+                answer: 2,
+                explanation: "Iklan singkat di surat kabar yang terdiri atas beberapa baris, menggunakan banyak singkatan kata ('CPT', 'Th', 'Hrg', 'jt', 'Hub'), dan tanpa ilustrasi gambar disebut iklan baris."
+            },
+            {
+                id: 36,
+                topic: "Artikel Ilmiah Populer",
+                passage: `"Rasa kantuk muncul karena penumpukan senyawa kimia bernama adenosin yang menempel pada reseptor di otak selama kita beraktivitas. Ketika seseorang minum kopi, kandungan kafein di dalamnya akan masuk ke aliran darah dan menempel pada reseptor adenosin tersebut. Akibatnya, sinyal rasa kantuk terhalang sementara sehingga otak tetap merasa terjaga, meskipun jumlah adenosin di dalam tubuh sebenarnya tidak berkurang."`,
+                question: "Simpulan yang paling tepat sesuai isi teks tersebut adalah ....",
+                options: [
+                    "kafein dapat menghilangkan senyawa adenosin secara permanen dari dalam otak",
+                    "minuman berkafein mampu menyembuhkan kelelahan fisik tanpa perlu tidur",
+                    "kafein menunda rasa kantuk dengan cara menghalangi adenosin menempel pada reseptor otak",
+                    "rasa kantuk hanya disebabkan oleh kurangnya asupan kafein saat beraktivitas"
+                ],
+                answer: 2,
+                explanation: "Teks menjelaskan bahwa kafein menempel pada reseptor adenosin sehingga sinyal kantuk terhalang sementara (menunda kantuk), bukan menghilangkan adenosin."
+            },
+            {
+                id: 37,
+                topic: "Pola Pengembangan Paragraf",
+                passage: `"Saluran drainase di sepanjang jalan utama kota tersumbat oleh tumpukan sampah plastik dan endapan lumpur. Karena saluran air tidak mampu menampung debit air hujan yang tinggi, air pun meluap ke permukaan jalan. Akibatnya, arus lalu lintas menjadi lumpuh total dan puluhan kendaraan mogok terendam banjir."`,
+                question: "Pola pengembangan yang digunakan pada paragraf tersebut adalah ....",
+                options: [
+                    "deskripsi (penggambaran ruang)",
+                    "narasi (urutan waktu)",
+                    "eksposisi sebab-akibat",
+                    "persuasi (ajakan)"
+                ],
+                answer: 2,
+                explanation: "Paragraf menjelaskan rangkaian hubungan sebab (drainase tersumbat -> air meluap) dan akibat ('Akibatnya, arus lalu lintas menjadi lumpuh total...')."
+            },
+            {
+                id: 38,
+                topic: "Iklan, Slogan, dan Poster",
+                passage: `"KOPI ROBUSTA NUSANTARA - Nikmati Hangatnya Seduhan Kopi Asli Pegunungan! Terbuat dari 100% biji kopi robusta pilihan yang dipanggang dengan tingkat kematangan sempurna. Aroma harum dan cita rasa mantap di setiap tegukan. Tersedia dalam kemasan 250 gram dan 500 gram."`,
+                question: "Bagian iklan yang belum terdapat pada teks iklan tersebut adalah ....",
+                options: [
+                    "judul iklan (headline)",
+                    "penjelasan isi produk (body copy)",
+                    "slogan produk",
+                    "identitas atau kontak penjual"
+                ],
+                answer: 3,
+                explanation: "Iklan sudah memuat nama/judul produk, slogan ('Nikmati Hangatnya...'), dan body copy (komposisi & kemasan), namun belum mencantumkan cara pemesanan, alamat toko, maupun kontak penjual."
+            },
+            {
+                id: 39,
+                topic: "Artikel Ilmiah Populer",
+                passage: `"I. Pengertian pelangi sebagai fenomena optik dan meteorologi | II. Proses pembiasan dan penguraian cahaya matahari oleh titik-titik air hujan | III. Urutan spektrum warna yang terbentuk pada pelangi | IV. Simpulan mengenai syarat alamiah munculnya pelangi"`,
+                question: "Alasan kerangka tulisan tersebut dinilai sudah logis dan tepat adalah ....",
+                options: [
+                    "bagian simpulan diletakkan di akhir setelah memaparkan pengantar dan penjelasan proses",
+                    "bagian pengertian pelangi ditempatkan setelah penjelasan spektrum warna",
+                    "tidak mencantumkan data ilmiah sehingga lebih mudah dipahami pembaca",
+                    "diawali dengan ajakan persuasif untuk mengamati fenomena pelangi"
+                ],
+                answer: 0,
+                explanation: "Kerangka disusun secara deduktif dan kronologis dari pengenalan konsep umum (I), penjelasan proses terjadinya (II & III), hingga ditutup dengan simpulan (IV)."
+            },
+            {
+                id: 40,
+                topic: "Teks Laporan Hasil Observasi",
+                passage: `"(1) Di dalam kolam berukuran 4x3 meter tersebut terdapat 18 ekor ikan koi dengan corak warna merah, putih, dan hitam. (2) Ikan-ikan tersebut berenang berkelompok di permukaan air saat petugas menaburkan pakan pelet. (3) Gerakan ekor ikan koi yang meliuk-liuk di dalam air terlihat sangat indah dan membuat ikan-ikan itu tampak bahagia. (4) Suhu air di dalam kolam tercatat stabil pada angka 26 derajat Celsius."`,
+                question: "Kalimat yang bukan merupakan fakta pengamatan karena berupa tafsiran pengamat ditunjukkan oleh nomor ....",
+                options: [
+                    "(1)",
+                    "(2)",
+                    "(3)",
+                    "(4)"
+                ],
+                answer: 2,
+                explanation: "Kalimat (3) memuat penilaian subjektif ('sangat indah') dan tafsiran perasaan ('tampak bahagia') yang tidak dapat diukur secara objektif."
+            },
+            {
+                id: 41,
+                topic: "Iklan, Slogan, dan Poster",
+                passage: `"Cintai Pangan Lokal, Kuatkan Petani Negeri! Beralihlah mengonsumsi singkong, jagung, ubi, dan sagu sebagai sumber karbohidrat sehat pengganti nasi. Selain kaya serat, membeli pangan lokal berarti membantu menyejahterakan petani di daerah kita sendiri."`,
+                question: "Pesan yang paling tepat dari iklan tersebut adalah ....",
+                options: [
+                    "mengajak masyarakat mengonsumsi beragam pangan lokal untuk kesehatan dan mendukung petani negeri",
+                    "melarang masyarakat mengonsumsi nasi karena mengandung karbohidrat yang berbahaya",
+                    "menginformasikan cara mengolah singkong dan sagu menjadi makanan modern",
+                    "menawarkan bibit tanaman pangan lokal dengan harga terjangkau bagi petani"
+                ],
+                answer: 0,
+                explanation: "Iklan mengajak masyarakat mengonsumsi beragam karbohidrat lokal (singkong, jagung, ubi, sagu) karena bermanfaat bagi kesehatan sekaligus menyejahterakan petani lokal."
+            },
+            {
+                id: 42,
+                topic: "Artikel Ilmiah Populer",
+                passage: `"Benarkah Menguap Bisa Menular Lewat Tatapan? Sejumlah peneliti di bidang psikologi dan saraf mengamati bahwa lebih dari 50% orang dewasa cenderung ikut menguap dalam waktu lima menit setelah melihat orang lain menguap. Fenomena ini diduga berkaitan erat dengan mekanisme empati sosial pada otak manusia, meski faktor kelelahan juga turut memengaruhi."`,
+                question: "Ciri artikel ilmiah populer yang tampak pada teks tersebut adalah ....",
+                options: [
+                    "memuat judul yang memancing rasa ingin tahu dan isi yang bersumber dari penelitian",
+                    "menggunakan bahasa sastra yang penuh majas dan kiasan",
+                    "mengklaim kebenaran mutlak tanpa membuka ruang penelitian lanjutan",
+                    "berisi langkah-langkah percobaan laboratorium yang sangat rumit"
+                ],
+                answer: 0,
+                explanation: "Judul berbentuk pertanyaan menarik rasa penasaran pembaca, sedangkan isinya menyajikan temuan peneliti dengan bahasa yang ringan dan mudah dipahami."
+            },
+            {
+                id: 43,
+                topic: "Gagasan Utama Paragraf",
+                passage: `"Pada pengamatan hari pertama di kebun sekolah, tercatat ada 12 ekor kupu-kupu yang hinggap di tanaman bunga sepatu. Pada hari kedua, jumlahnya meningkat menjadi 18 ekor seiring mekarnya bunga-bunga kenikir di sudut taman. Sementara itu, pada hari ketiga ditemukan 22 ekor kupu-kupu berbagai warna beterbangan di sekitar kolam taman. Data tersebut menunjukkan bahwa populasi kupu-kupu di kebun sekolah terus bertambah seiring meningkatnya jumlah tanaman berbunga."`,
+                question: "Gagasan utama paragraf tersebut adalah ....",
+                options: [
+                    "kupu-kupu sangat menyukai tanaman bunga sepatu di kebun sekolah",
+                    "pada hari ketiga ditemukan 22 ekor kupu-kupu berbagai warna",
+                    "populasi kupu-kupu di kebun sekolah bertambah seiring banyaknya tanaman berbunga",
+                    "cara menghitung jumlah kupu-kupu di sekitar kolam taman sekolah"
+                ],
+                answer: 2,
+                explanation: "Paragraf berpola induktif dengan kalimat utama di akhir paragraf ('Data tersebut menunjukkan bahwa populasi kupu-kupu di kebun sekolah terus bertambah seiring meningkatnya jumlah tanaman berbunga')."
+            },
+            {
+                id: 44,
+                topic: "Iklan, Slogan, dan Poster",
+                passage: `"SUSU KALSIUM TULANG KUAT - Tumbuh Tinggi, Aktif Sepanjang Hari! Diperkaya kalsium tinggi, vitamin D, dan protein untuk mendukung pertumbuhan tulang remaja. Tersedia rasa cokelat dan vanila di minimarket terdekat. Ayo minum Tulang Kuat setiap pagi!"`,
+                question: "Ciri yang tidak ditemukan dalam iklan tersebut adalah ....",
+                options: [
+                    "kalimat ajakan yang bersifat persuasif",
+                    "bahasa yang ringkas dan mudah dipahami",
+                    "slogan singkat yang mencerminkan keunggulan produk",
+                    "pencantuman data hasil uji laboratorium lembaga penelitian independen"
+                ],
+                answer: 3,
+                explanation: "Iklan memuat kalimat ajakan ('Ayo minum...'), bahasa ringkas, dan slogan ('Tumbuh Tinggi, Aktif Sepanjang Hari!'), namun tidak mencantumkan data hasil uji laboratorium lembaga independen."
+            },
+            {
+                id: 45,
+                topic: "Artikel Ilmiah Populer",
+                passage: `Sinta akan menulis artikel ilmiah populer mengenai pengaruh penggunaan gawai pada malam hari terhadap durasi tidur siswa SMP. Ia membutuhkan data mengenai kebiasaan siswa di sekolahnya sekaligus penjelasan ilmiah mengenai dampak cahaya layar gawai terhadap hormon tidur.`,
+                question: "Cara pengumpulan data yang paling tepat dilakukan Sinta adalah ....",
+                options: [
+                    "menyebarkan kuesioner kepada siswa dan membaca jurnal ilmiah atau mewawancarai dokter dengan mencantumkan sumber",
+                    "mengamati teman sebangku yang mengantuk di kelas lalu menyimpulkan penyebabnya sendiri",
+                    "mengambil tulisan dari blog anonim di internet tanpa menuliskan nama penulis aslinya",
+                    "membuat perkiraan angka jam tidur siswa berdasarkan pengalaman pribadi penulis"
+                ],
+                answer: 0,
+                explanation: "Untuk memperoleh data kebiasaan siswa diperlukan kuesioner, sedangkan untuk penjelasan ilmiah medis diperlukan studi pustaka jurnal tepercaya atau wawancara narasumber ahli (dokter)."
+            },
+            {
+                id: 46,
+                topic: "Iklan, Slogan, dan Poster",
+                passage: `Sebuah perusahaan meluncurkan produk botol minum (tumbler) ramah lingkungan yang ditujukan bagi pelajar dan pekerja muda agar mengurangi penggunaan botol plastik sekali pakai.`,
+                question: "Slogan yang paling sesuai dengan produk dan sasaran tersebut adalah ....",
+                options: [
+                    "Tumbler adalah wadah penyimpan air minum yang dapat digunakan berulang kali untuk mengurangi sampah plastik.",
+                    "Bawa Tumblermu, Kurangi Plastik, Jaga Bumi!",
+                    "Botol minum terbaik di dunia yang dijamin tidak akan pernah bocor sampai kapan pun!",
+                    "Beli botol minum murah meriah sekarang juga sebelum harga naik bulan depan!"
+                ],
+                answer: 1,
+                explanation: "Pilihan B singkat, energik, persuasif, dan selaras dengan kampanye pengurangan plastik sekali pakai untuk pelajar serta pekerja muda."
+            },
+            {
+                id: 47,
+                topic: "Artikel Ilmiah Populer",
+                passage: `"Di dalam sel makhluk hidup, mitokondria berfungsi mengolah sari-sari makanan menjadi energi yang dibutuhkan sel untuk melakukan berbagai aktivitas."`,
+                question: "Pasangan yang memiliki hubungan analogi yang sama dengan fungsi mitokondria dan energi pada teks di atas adalah ....",
+                options: [
+                    "pembangkit listrik dan arus listrik",
+                    "tangki bensin dan bahan bakar",
+                    "kabel tembaga dan tiang listrik",
+                    "sakelar lampu dan ruang tamu"
+                ],
+                answer: 0,
+                explanation: "Mitokondria berfungsi menghasilkan/mengolah energi bagi sel, sejalan dengan pembangkit listrik yang menghasilkan arus listrik untuk menyalakan berbagai perangkat."
+            },
+            {
+                id: 48,
+                topic: "Teks Laporan Hasil Observasi",
+                passage: `"Di Kampung Tempe, proses pembuatan tempe diawali dengan mencuci biji kedelai hingga bersih lalu merebusnya selama satu jam. Setelah direbus, kedelai direndam semalaman agar kulit arinya mudah terkelupas. Kedelai yang sudah bersih kemudian dikukus, didinginkan, dan ditaburi ragi tempe secara merata. Tahap terakhir adalah membungkus kedelai dengan daun pisang atau plastik berlubang dan memeramnya selama dua hari hingga siap dipasarkan."`,
+                question: "Topik yang dibahas dalam laporan observasi tersebut adalah ....",
+                options: [
+                    "manfaat mengonsumsi tempe bagi kesehatan tubuh",
+                    "tahapan proses pembuatan tempe di Kampung Tempe",
+                    "perbandingan kualitas tempe bungkus daun pisang dan plastik",
+                    "sejarah berdirinya sentra industri Kampung Tempe"
+                ],
+                answer: 1,
+                explanation: "Paragraf memaparkan urutan proses pengolahan kedelai hingga menjadi tempe siap pasar di Kampung Tempe."
+            },
+            {
+                id: 49,
+                topic: "Iklan, Slogan, dan Poster",
+                passage: `OSIS {SCHOOL} akan membuat poster untuk menyukseskan Gerakan Literasi Sekolah. Slogan yang diminta harus berupa satu kalimat singkat, bersifat mengajak, dan memiliki irama (persamaan bunyi).`,
+                question: "Slogan yang paling tepat untuk poster tersebut adalah ....",
+                options: [
+                    "Perpustakaan sekolah buka setiap hari Senin hingga Jumat pukul 07.00-15.00 WIB.",
+                    "Dilarang berisik dan membawa makanan saat berada di ruang baca perpustakaan!",
+                    "Gemar Membaca, Membuka Jendela Dunia!",
+                    "Membaca buku pelajaran setiap hari dapat meningkatkan pengetahuan peserta didik."
+                ],
+                answer: 2,
+                explanation: "'Gemar Membaca, Membuka Jendela Dunia!' merupakan satu kalimat singkat yang mengajak dan memiliki rima akhir vokal 'a' (Membaca - Dunia)."
+            },
+            {
+                id: 50,
+                topic: "Kosakata Teks",
+                passage: `"Hutan hujan tropis memiliki peran esensial sebagai paru-paru dunia yang menyerap karbon dioksida. Namun, ekosistem ini sangat rentan mengalami kerusakan permanen apabila terjadi pembalakan liar secara terus-menerus."`,
+                question: "Antonim kata rentan dan sinonim kata esensial secara berturut-turut dalam teks tersebut adalah ....",
+                options: [
+                    "kebal - mendasar",
+                    "lemah - penting",
+                    "peka - utama",
+                    "rapuh - tambahan"
+                ],
+                answer: 0,
+                explanation: "Kata 'rentan' (mudah terkena dampak/rusak) berantonim dengan 'kebal' atau 'tahan', sedangkan kata 'esensial' bersinonim dengan 'mendasar' atau 'sangat penting'."
+            }
+        ];
+
+        // State Variables
+        let studentName = "";
+        let studentSchool = "";
+        let activeQuestions = [];
+        let currentIdx = 0;
+        let userAnswers = new Array(50).fill(null);
+        let flaggedQuestions = new Array(50).fill(false);
+        let timerInterval = null;
+        let elapsedSeconds = 0;
+        let currentReviewFilter = "all";
+
+        // Safe DOM Helpers
+        function safeSetText(id, value) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = value;
+        }
+
+        function formatTime(secs) {
+            const m = Math.floor(secs / 60).toString().padStart(2, '0');
+            const s = (secs % 60).toString().padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        // Start Quiz Handler
+        function handleStartQuiz(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById("studentName").value.trim();
+            const schoolInput = document.getElementById("studentSchool").value;
+
+            if (!nameInput || !schoolInput) return;
+
+            studentName = nameInput;
+            studentSchool = schoolInput;
+
+            // Replace {SCHOOL} placeholder dynamically with chosen school
+            activeQuestions = rawQuestions.map(q => ({
+                ...q,
+                passage: q.passage ? q.passage.replace(/\{SCHOOL\}/g, studentSchool) : "",
+                question: q.question.replace(/\{SCHOOL\}/g, studentSchool)
+            }));
+
+            userAnswers = new Array(activeQuestions.length).fill(null);
+            flaggedQuestions = new Array(activeQuestions.length).fill(false);
+            currentIdx = 0;
+            elapsedSeconds = 0;
+
+            // Update Header & Banner
+            safeSetText("headerSchoolSubtitle", `Kelas VIII • ${studentSchool}`);
+            safeSetText("displayStudentName", studentName);
+            safeSetText("displayStudentSchool", studentSchool);
+
+            const initials = studentName
+                .split(" ")
+                .filter(Boolean)
+                .slice(0, 2)
+                .map(n => n[0].toUpperCase())
+                .join("");
+            safeSetText("avatarInitials", initials || "SW");
+
+            // Switch Screens
+            document.getElementById("startScreen").classList.add("hidden");
+            document.getElementById("resultScreen").classList.add("hidden");
+            document.getElementById("teacherScreen").classList.add("hidden");
+            document.getElementById("quizScreen").classList.remove("hidden");
+
+            const timerBadge = document.getElementById("quizTimerBadge");
+            timerBadge.classList.remove("hidden");
+            timerBadge.classList.add("flex");
+
+            startTimer();
+            renderQuestion();
+            renderGrid();
+            updateProgressStats();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            safeSetText("timerDisplay", formatTime(elapsedSeconds));
+            timerInterval = setInterval(() => {
+                elapsedSeconds++;
+                safeSetText("timerDisplay", formatTime(elapsedSeconds));
+            }, 1000);
+        }
+
+        // Render Current Question (NO ANSWERS OR HINTS SHOWN HERE)
+        function renderQuestion() {
+            const q = activeQuestions[currentIdx];
+            safeSetText("questionNumberBadge", `Soal No. ${currentIdx + 1}`);
+            safeSetText("questionTopicBadge", q.topic);
+
+            const passageBox = document.getElementById("questionPassageBox");
+            if (q.passage && q.passage.trim() !== "") {
+                passageBox.textContent = q.passage;
+                passageBox.classList.remove("hidden");
+            } else {
+                passageBox.classList.add("hidden");
+            }
+
+            safeSetText("questionPrompt", q.question);
+
+            // Flag button state
+            const flagBtn = document.getElementById("flagBtn");
+            const flagBtnText = document.getElementById("flagBtnText");
+            if (flaggedQuestions[currentIdx]) {
+                flagBtn.classList.add("bg-amber-100", "text-amber-800", "border-amber-400");
+                flagBtn.classList.remove("text-slate-600", "border-slate-200");
+                flagBtnText.textContent = "Ditandai Ragu";
+            } else {
+                flagBtn.classList.remove("bg-amber-100", "text-amber-800", "border-amber-400");
+                flagBtn.classList.add("text-slate-600", "border-slate-200");
+                flagBtnText.textContent = "Ragu-ragu";
+            }
+
+            // Options
+            const optionsContainer = document.getElementById("optionsContainer");
+            optionsContainer.innerHTML = "";
+            const letters = ["A", "B", "C", "D"];
+
+            q.options.forEach((optText, optIdx) => {
+                const isSelected = userAnswers[currentIdx] === optIdx;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.onclick = () => selectOption(optIdx);
+                btn.className = `w-full text-left p-4 rounded-xl border-2 transition flex items-start gap-3.5 ${
+                    isSelected
+                        ? "border-indigo-600 bg-indigo-50/70 text-indigo-950 shadow-sm"
+                        : "border-slate-200 hover:border-indigo-300 hover:bg-slate-50 text-slate-700"
+                }`;
+
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 ${
+                        isSelected
+                            ? "bg-indigo-600 text-white"
+                            : "bg-slate-100 text-slate-600"
+                    }">${letters[optIdx]}</span>
+                    <span class="text-sm sm:text-base leading-relaxed font-medium">${optText}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Prev / Next button states
+            document.getElementById("prevBtn").disabled = currentIdx === 0;
+            document.getElementById("nextBtn").disabled = currentIdx === activeQuestions.length - 1;
+        }
+
+        function selectOption(optIdx) {
+            userAnswers[currentIdx] = optIdx;
+            renderQuestion();
+            renderGrid();
+            updateProgressStats();
+        }
+
+        function toggleFlagQuestion() {
+            flaggedQuestions[currentIdx] = !flaggedQuestions[currentIdx];
+            renderQuestion();
+            renderGrid();
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                renderQuestion();
+                renderGrid();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIdx < activeQuestions.length - 1) {
+                currentIdx++;
+                renderQuestion();
+                renderGrid();
+            }
+        }
+
+        function jumpToQuestion(idx) {
+            currentIdx = idx;
+            renderQuestion();
+            renderGrid();
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById("questionGrid");
+            if (!grid) return;
+            grid.innerHTML = "";
+
+            activeQuestions.forEach((_, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.onclick = () => jumpToQuestion(idx);
+                btn.textContent = idx + 1;
+
+                let baseClass = "h-9 rounded-lg font-bold text-xs transition flex items-center justify-center border ";
+                if (idx === currentIdx) {
+                    baseClass += "ring-2 ring-indigo-500 ring-offset-1 ";
+                }
+
+                if (flaggedQuestions[idx]) {
+                    baseClass += "bg-amber-400 text-slate-900 border-amber-500";
+                } else if (userAnswers[idx] !== null) {
+                    baseClass += "bg-indigo-600 text-white border-indigo-600";
+                } else {
+                    baseClass += "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100";
+                }
+
+                btn.className = baseClass;
+                grid.appendChild(btn);
+            });
+        }
+
+        function updateProgressStats() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            safeSetText("answeredCount", answered);
+            const pct = Math.round((answered / activeQuestions.length) * 100);
+            const bar = document.getElementById("progressBar");
+            if (bar) bar.style.width = `${pct}%`;
+        }
+
+        // Finish Confirmation Modal
+        function openFinishModal() {
+            const answered = userAnswers.filter(a => a !== null).length;
+            const unanswered = activeQuestions.length - answered;
+            const summaryText = unanswered > 0
+                ? `Anda telah menjawab ${answered} dari 50 soal (masih ada ${unanswered} soal kosong). Yakin ingin mengumpulkan sekarang? Kunci jawaban dan pembahasan akan langsung dibuka.`
+                : `Semua 50 soal telah terjawab! Klik "Ya, Selesai" untuk menyimpan nilai dan melihat kunci jawaban beserta pembahasan lengkap.`;
+            safeSetText("finishModalSummary", summaryText);
+
+            const modal = document.getElementById("finishModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeFinishModal() {
+            const modal = document.getElementById("finishModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        // Finish Quiz & Reveal Keys + Explanations
+        function finishQuiz() {
+            closeFinishModal();
+            clearInterval(timerInterval);
+
+            const timerBadge = document.getElementById("quizTimerBadge");
+            if (timerBadge) {
+                timerBadge.classList.add("hidden");
+                timerBadge.classList.remove("flex");
+            }
+
+            let correct = 0;
+            let wrong = 0;
+            let unanswered = 0;
+
+            activeQuestions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                if (ans === null) {
+                    unanswered++;
+                } else if (ans === q.answer) {
+                    correct++;
+                } else {
+                    wrong++;
+                }
+            });
+
+            const score = Math.round((correct / activeQuestions.length) * 100);
+            const durationText = formatTime(elapsedSeconds);
+
+            let predicate = "Perlu Banyak Berlatih";
+            if (score >= 90) predicate = "Sangat Baik (Istimewa)";
+            else if (score >= 80) predicate = "Baik (Memuaskan)";
+            else if (score >= 70) predicate = "Cukup Baik (Tuntas)";
+
+            // Save to localStorage for Teacher Dashboard
+            saveStudentRecord({
+                id: Date.now(),
+                name: studentName,
+                school: studentSchool,
+                correct: correct,
+                wrong: wrong + unanswered,
+                score: score,
+                duration: durationText,
+                submittedAt: new Date().toLocaleString("id-ID", {
+                    day: "2-digit",
+                    month: "short",
+                    year: "numeric",
+                    hour: "2-digit",
+                    minute: "2-digit"
+                })
+            });
+
+            // Populate Result Summary
+            safeSetText("resultStudentName", studentName);
+            safeSetText("resultStudentMeta", `${studentSchool} • Waktu Pengerjaan: ${durationText}`);
+            safeSetText("resultPredicateText", `Predikat Capaian: ${predicate}`);
+            safeSetText("finalScoreDisplay", score);
+            safeSetText("correctCountDisplay", correct);
+            safeSetText("wrongCountDisplay", wrong);
+            safeSetText("unansweredCountDisplay", unanswered);
+            safeSetText("durationUsedDisplay", durationText);
+
+            safeSetText("filterCorrectCount", correct);
+            safeSetText("filterWrongCount", wrong + unanswered);
+
+            // Switch to Result Screen
+            document.getElementById("quizScreen").classList.add("hidden");
+            document.getElementById("resultScreen").classList.remove("hidden");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+
+            renderReviewJumpGrid();
+            filterReview("all");
+        }
+
+        function renderReviewJumpGrid() {
+            const container = document.getElementById("reviewJumpGrid");
+            if (!container) return;
+            container.innerHTML = "";
+
+            activeQuestions.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                const isCorrect = ans === q.answer;
+                const isUnanswered = ans === null;
+
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = idx + 1;
+                btn.onclick = () => {
+                    filterReview("all");
+                    setTimeout(() => {
+                        const target = document.getElementById(`review-card-${idx}`);
+                        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+                    }, 50);
+                };
+
+                let colorCls = "bg-rose-100 text-rose-700 border-rose-300";
+                if (isCorrect) colorCls = "bg-emerald-100 text-emerald-700 border-emerald-300";
+                else if (isUnanswered) colorCls = "bg-slate-100 text-slate-600 border-slate-300";
+
+                btn.className = `w-8 h-8 rounded-lg border font-bold text-xs flex items-center justify-center hover:opacity-80 transition ${colorCls}`;
+                container.appendChild(btn);
+            });
+        }
+
+        function filterReview(type) {
+            currentReviewFilter = type;
+
+            // Update button active styles
+            const btnAll = document.getElementById("filterAllBtn");
+            const btnCorrect = document.getElementById("filterCorrectBtn");
+            const btnWrong = document.getElementById("filterWrongBtn");
+
+            [btnAll, btnCorrect, btnWrong].forEach(b => {
+                b.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition";
+            });
+
+            if (type === "all") btnAll.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white transition";
+            if (type === "correct") btnCorrect.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition";
+            if (type === "wrong") btnWrong.className = "px-3 py-1.5 rounded-lg text-xs font-bold bg-rose-600 text-white transition";
+
+            const list = document.getElementById("reviewListContainer");
+            list.innerHTML = "";
+            const letters = ["A", "B", "C", "D"];
+
+            activeQuestions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.answer;
+
+                if (type === "correct" && !isCorrect) return;
+                if (type === "wrong" && isCorrect) return;
+
+                const statusBadge = userAns === null
+                    ? `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 text-slate-600">Tidak Dijawab</span>`
+                    : isCorrect
+                        ? `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-700">Jawaban Benar</span>`
+                        : `<span class="px-2.5 py-1 rounded-md text-xs font-bold bg-rose-100 text-rose-700">Jawaban Salah</span>`;
+
+                const userChoiceText = userAns !== null
+                    ? `${letters[userAns]}. ${q.options[userAns]}`
+                    : "Belum memilih jawaban";
+
+                const correctChoiceText = `${letters[q.answer]}. ${q.options[q.answer]}`;
+
+                const item = document.createElement("div");
+                item.id = `review-card-${idx}`;
+                item.className = "py-6 space-y-4";
+                item.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-slate-800 text-white font-bold text-xs">No. ${idx + 1}</span>
+                            <span class="text-xs font-semibold text-indigo-600 bg-indigo-50 px-2.5 py-1 rounded-md">${q.topic}</span>
+                        </div>
+                        ${statusBadge}
+                    </div>
+
+                    ${q.passage ? `<div class="bg-slate-50 border-l-4 border-slate-300 p-3.5 rounded-r-lg text-xs sm:text-sm text-slate-700 leading-relaxed">${q.passage}</div>` : ""}
+
+                    <p class="font-bold text-slate-900 text-sm sm:text-base">${q.question}</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="p-3.5 rounded-xl border ${isCorrect ? "bg-emerald-50/70 border-emerald-200" : "bg-rose-50/70 border-rose-200"}">
+                            <p class="font-bold ${isCorrect ? "text-emerald-800" : "text-rose-800"} mb-1">Jawaban Kamu:</p>
+                            <p class="${isCorrect ? "text-emerald-900" : "text-rose-900"} font-medium">${userChoiceText}</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl border bg-emerald-50 border-emerald-300">
+                            <p class="font-bold text-emerald-800 mb-1">Kunci Jawaban Benar:</p>
+                            <p class="text-emerald-950 font-semibold">${correctChoiceText}</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-4 text-xs sm:text-sm text-slate-700">
+                        <p class="font-bold text-indigo-900 mb-1 flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+                            Pembahasan:
+                        </p>
+                        <p class="leading-relaxed text-slate-700">${q.explanation}</p>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function restartQuiz() {
+            document.getElementById("resultScreen").classList.add("hidden");
+            document.getElementById("startScreen").classList.remove("hidden");
+            document.getElementById("studentName").value = "";
+            document.getElementById("studentSchool").value = "";
+            safeSetText("headerSchoolSubtitle", "Kelas VIII • SMPN 171 / 287 / 263");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        // Storage & Teacher Dashboard Logic
+        function getRecords() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveStudentRecord(record) {
+            const records = getRecords();
+            records.unshift(record);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        }
+
+        function openTeacherModal() {
+            document.getElementById("teacherPasswordInput").value = "";
+            document.getElementById("teacherAuthError").classList.add("hidden");
+            const modal = document.getElementById("teacherAuthModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            setTimeout(() => document.getElementById("teacherPasswordInput").focus(), 100);
+        }
+
+        function closeTeacherModal() {
+            const modal = document.getElementById("teacherAuthModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function verifyTeacherPassword(e) {
+            e.preventDefault();
+            const val = document.getElementById("teacherPasswordInput").value;
+            if (val === TEACHER_SECRET) {
+                closeTeacherModal();
+                clearInterval(timerInterval);
+                document.getElementById("quizTimerBadge").classList.add("hidden");
+                document.getElementById("startScreen").classList.add("hidden");
+                document.getElementById("quizScreen").classList.add("hidden");
+                document.getElementById("resultScreen").classList.add("hidden");
+                document.getElementById("teacherScreen").classList.remove("hidden");
+                renderTeacherTable();
+            } else {
+                document.getElementById("teacherAuthError").classList.remove("hidden");
+            }
+        }
+
+        function renderTeacherTable() {
+            const filterSchool = document.getElementById("teacherSchoolFilter").value;
+            let records = getRecords();
+            if (filterSchool !== "ALL") {
+                records = records.filter(r => r.school === filterSchool);
+            }
+
+            safeSetText("teacherTotalStudents", records.length);
+            const tbody = document.getElementById("teacherTableBody");
+            tbody.innerHTML = "";
+
+            if (records.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="py-8 text-center text-slate-400 font-medium">
+                            Belum ada data nilai siswa yang masuk.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            records.forEach((rec, idx) => {
+                const tr = document.createElement("tr");
+                tr.className = "hover:bg-slate-50 transition";
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-semibold text-slate-500">${idx + 1}</td>
+                    <td class="py-3 px-4 font-bold text-slate-900">${rec.name}</td>
+                    <td class="py-3 px-4 font-medium text-indigo-700">${rec.school}</td>
+                    <td class="py-3 px-4 text-center font-bold text-emerald-600">${rec.correct}</td>
+                    <td class="py-3 px-4 text-center font-bold text-rose-600">${rec.wrong}</td>
+                    <td class="py-3 px-4 text-center">
+                        <span class="px-2.5 py-1 rounded-lg font-extrabold text-xs ${rec.score >= 75 ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
+                            ${rec.score}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 text-xs text-slate-500">${rec.submittedAt} (${rec.duration})</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function exportResultsCSV() {
+            const records = getRecords();
+            if (records.length === 0) {
+                alert("Belum ada data nilai siswa untuk diunduh.");
+                return;
+            }
+            const headers = ["No", "Nama Lengkap", "Asal Sekolah", "Benar", "Salah/Kosong", "Nilai", "Durasi", "Waktu Selesai"];
+            const rows = records.map((r, i) => [
+                i + 1,
+                `"${r.name.replace(/"/g, '""')}"`,
+                `"${r.school}"`,
+                r.correct,
+                r.wrong,
+                r.score,
+                r.duration,
+                `"${r.submittedAt}"`
+            ]);
+
+            const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "Rekap_Nilai_PAS_Bindo_Kelas8.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function clearAllTeacherRecords() {
+            if (confirm("Hapus seluruh riwayat nilai siswa di perangkat ini?")) {
+                localStorage.removeItem(STORAGE_KEY);
+                renderTeacherTable();
+            }
+        }
+
+        function exitTeacherDashboard() {
+            document.getElementById("teacherScreen").classList.add("hidden");
+            document.getElementById("startScreen").classList.remove("hidden");
+        }
+    </script>
+</body>
+</html>
